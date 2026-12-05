@@ -1,0 +1,122 @@
+
+---
+import BaseLayout from "./BaseLayout.astro";
+import Header from "../components/Header.astro";
+
+const { frontmatter } = Astro.props;
+const {
+  title,
+  description,
+  date,
+  category,
+  readTime = "5 min read"
+} = frontmatter;
+---
+
+<BaseLayout title={`${title} | Sabyasachi Sen`} description={description}>
+  <div class="container">
+    <Header />
+
+    <article class="article-content">
+      <a href="/#articles" class="back-link">← Back to articles</a>
+
+      <p class="eyebrow">{category}</p>
+
+      <h1>{title}</h1>
+
+      <p class="article-description">{description}</p>
+
+      <div class="article-meta">
+        {new Date(date).toLocaleDateString("en-IN", {
+          day: "numeric",
+          month: "long",
+          year: "numeric"
+        })}
+        · {readTime}
+      </div>
+
+      <hr />
+
+      <div class="prose">
+        <slot />
+      </div>
+
+      <hr />
+
+      <p>Enjoyed this article?</p>
+      <a href="https://www.linkedin.com/" target="_blank"
+         rel="noopener noreferrer">Connect with me on LinkedIn →</a>
+    </article>
+
+    <footer>
+      <p>© {new Date().getFullYear()} Sabyasachi Sen</p>
+      <p>Ideas. Architecture. Engineering.</p>
+    </footer>
+  </div>
+</BaseLayout>
+
+<style>
+.article-content {
+  max-width: 780px;
+  margin: 65px auto 100px;
+}
+
+.back-link {
+  color: #2563eb;
+  font-size: 14px;
+}
+
+.article-content h1 {
+  font-size: clamp(34px, 5vw, 52px);
+  line-height: 1.2;
+  letter-spacing: -1.8px;
+}
+
+.article-description {
+  font-size: 19px;
+  color: #64748b;
+}
+
+.article-meta {
+  font-size: 13px;
+  color: #64748b;
+}
+
+.article-content hr {
+  border: 0;
+  border-top: 1px solid #e2e8f0;
+  margin: 32px 0;
+}
+
+.prose {
+  font-size: 17px;
+  line-height: 1.85;
+  color: #334155;
+}
+
+.prose h2,
+.prose h3 {
+  color: #172033;
+  margin-top: 42px;
+}
+
+.prose pre {
+  overflow-x: auto;
+  background: #111827;
+  color: #e5e7eb;
+  padding: 20px;
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+.prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+
+.prose a {
+  color: #2563eb;
+  text-decoration: underline;
+}
+</style>

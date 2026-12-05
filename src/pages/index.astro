@@ -1,0 +1,86 @@
+
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "../components/Header.astro";
+---
+
+<BaseLayout
+  title="Sabyasachi Sen | Solution Architect & AI"
+  description="Thoughts on AI, enterprise architecture, cloud and engineering."
+>
+  <div class="container">
+    <Header />
+
+    <main>
+      <section class="hero">
+        <p class="eyebrow">SOLUTION ARCHITECT · AI · CLOUD</p>
+
+        <h1>
+          Engineering ideas into
+          <span>intelligent systems.</span>
+        </h1>
+
+        <p class="hero-description">
+          Exploring enterprise architecture, Agentic AI,
+          cloud-native systems, security and the technologies
+          shaping tomorrow.
+        </p>
+
+        <div class="hero-links">
+          <a class="primary-button" href="#articles">
+            Explore articles →
+          </a>
+          <a class="secondary-button" href="/about/">
+            About me
+          </a>
+        </div>
+      </section>
+
+      <section class="expertise">
+        <span>Agentic AI</span>
+        <span>Enterprise Architecture</span>
+        <span>AWS & Cloud</span>
+        <span>AI Security</span>
+        <span>Microservices</span>
+      </section>
+
+      <section id="articles" class="articles-section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">THE KNOWLEDGE JOURNAL</p>
+            <h2>Latest articles</h2>
+          </div>
+          <span class="muted">Ideas. Experiences. Perspectives.</span>
+        </div>
+
+        <div class="article-grid">
+          <a class="article-card" href="/articles/agentic-ai-security/">
+            <span class="category">AI SECURITY</span>
+            <h3>Who authorizes an AI agent to access enterprise data?</h3>
+            <p>Identity, authorization and trust in multi-agent systems.</p>
+            <span class="read-more">Read article →</span>
+          </a>
+
+          <a class="article-card" href="/articles/bounded-autonomy/">
+            <span class="category">AGENTIC AI</span>
+            <h3>Why AI agents need bounded autonomy</h3>
+            <p>Designing intelligent systems with controlled permissions.</p>
+            <span class="read-more">Read article →</span>
+          </a>
+
+          <a class="article-card" href="/articles/aws-event-driven/">
+            <span class="category">CLOUD ARCHITECTURE</span>
+            <h3>Building event-driven architectures on AWS</h3>
+            <p>Patterns for resilient asynchronous processing.</p>
+            <span class="read-more">Read article →</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>© {new Date().getFullYear()} Sabyasachi Sen</p>
+      <p>Built with Astro · Published with curiosity.</p>
+    </footer>
+  </div>
+</BaseLayout>
